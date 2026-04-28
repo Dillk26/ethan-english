@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6th Grade Reading Comprehension</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .explanation { display: none; }
+        .show-explanation { display: block; }
+        .correct-answer { background-color: #dcfce7; border-color: #22c55e; color: #166534; }
+        .wrong-answer { background-color: #fee2e2; border-color: #ef4444; color: #991b1b; }
+        .disabled-label { pointer-events: none; opacity: 0.8; }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen p-4 md:p-8">
+
+    <header class="max-w-4xl mx-auto mb-10 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-blue-700 mb-4">Reading Comprehension Practice</h1>
+        <p class="text-lg text-slate-600">Read the passages carefully and answer the questions that follow. Good luck!</p>
+    </header>
+
+    <main id="app-container" class="max-w-4xl mx-auto space-y-12">
+        <!-- Content will be injected here by JavaScript -->
+    </main>
+
+    <footer class="max-w-4xl mx-auto mt-12 py-6 text-center text-slate-500 border-t border-slate-300">
+        <p>&copy; 2026 Educational Reading Tools</p>
+    </footer>
+
+    <script>
+        // Data for the reading passages and questions
+        const quizData = [
+            {
+                id: "passage1",
+                title: "Passage 1: The Hidden Room",
+                type: "Fiction",
+                text: "Leo loved the old town library. It was a massive, quiet place filled with the musty smell of old paper, polished wood, and dust motes dancing in the slanted sunlight. One rainy afternoon, while searching for a book on ancient Egyptian hieroglyphics in a forgotten, dimly lit corner of the basement, he noticed something unusual. A thick, leather-bound book was sticking out slightly from the bottom shelf. It had no title on its cracked spine. When Leo gently pulled it, the book didn't come out. Instead, the entire heavy oak bookshelf gave a soft click, groaned on hidden hinges, and swung outward like a heavy door. Behind it lay a narrow hallway illuminated by flickering wall sconces. His heart pounded with a mix of fear and excitement as he stepped inside. The air was much cooler here, and the walls were lined with strange, glowing maps and glass jars filled with unusual objects. He realized he hadn't just found a secret room; he had stumbled into a hidden archive that had been sealed away for decades.",
+                questions: [
+                    {
+                        id: "p1q1",
+                        question: "1. What does the word 'musty' most likely mean in the passage?",
+                        options: [
+                            "Sweet and smelling like fresh flowers",
+                            "Smelling old, stale, and slightly damp",
+                            "Bright and very colorful",
+                            "Loud, noisy, and distracting"
+                        ],
+                        correctIndex: 1,
+                        explanation: "The passage pairs 'musty' with the smell of 'old paper' and 'dust' in an old library basement. This context clue helps us understand that 'musty' means smelling old and stale."
+                    },
+                    {
+                        id: "p1q2",
+                        question: "2. What action caused the bookshelf to swing outward?",
+                        options: [
+                            "Leo pushed a secret button on the wall.",
+                            "The librarian used a special key.",
+                            "Leo pulled on a thick book with no title.",
+                            "The wind from the rainstorm blew it open."
+                        ],
+                        correctIndex: 2,
+                        explanation: "The text explicitly states: 'When Leo gently pulled it [the thick, leather-bound book... with no title], the entire heavy oak bookshelf gave a soft click... and swung outward...'"
+                    },
+                    {
+                        id: "p1q3",
+                        question: "3. How did Leo feel when he discovered the hallway?",
+                        options: [
+                            "Bored and ready to go home",
+                            "Terrified and wanting to run away",
+                            "Angry at the librarian for hiding it",
+                            "Excited and curious to explore"
+                        ],
+                        correctIndex: 3,
+                        explanation: "The passage tells us that 'His heart pounded with a mix of fear and excitement as he stepped inside.' Even though he was a little scared, his willingness to step inside shows he was thrilled and curious to explore the hidden archive."
+                    }
+                ]
+            },
+            {
+                id: "passage2",
+                title: "Passage 2: Life in the Deep Dark",
+                type: "Informational Text",
+                text: "The ocean is incredibly deep, and the deepest parts are completely dark. Sunlight can only penetrate so far through the water. Once you pass about 3,300 feet below the surface, you enter the 'midnight zone.' Down here, the water temperature is near freezing, and the pressure from the weight of the water above is strong enough to crush a human-made submarine. You might think nothing could survive in such a harsh, pitch-black environment, but the deep sea is actually teeming with bizarre and amazing creatures. Many of these animals have adapted to the darkness by using bioluminescence, which is the ability to produce their own light through complex chemical reactions inside their bodies. For example, the female anglerfish has a glowing, fleshy bulb that dangles in front of its toothy mouth like a fishing lure. It uses this bright, neon-blue light in the dark water to attract smaller, curious fish right into its jaws. Other creatures, like the vampire squid, squirt a cloud of glowing blue ink to confuse predators so they can quickly escape into the shadows.",
+                questions: [
+                    {
+                        id: "p2q1",
+                        question: "1. According to the passage, what is bioluminescence?",
+                        options: [
+                            "A dark zone deep in the ocean",
+                            "The ability of a living thing to produce its own light",
+                            "A type of deep-sea plant that fish eat",
+                            "A way for fish to swim faster in cold water"
+                        ],
+                        correctIndex: 1,
+                        explanation: "The passage directly defines the word for the reader: 'bioluminescence, which is the ability to produce their own light through complex chemical reactions...'"
+                    },
+                    {
+                        id: "p2q2",
+                        question: "2. Why does the anglerfish use a glowing body part?",
+                        options: [
+                            "To see where it is going in the dark",
+                            "To communicate with other anglerfish",
+                            "To scare away larger predators",
+                            "To attract smaller fish to eat"
+                        ],
+                        correctIndex: 3,
+                        explanation: "The text explains that the anglerfish uses its light 'like a fishing lure' to 'attract smaller, curious fish right into its jaws.'"
+                    },
+                    {
+                        id: "p2q3",
+                        question: "3. What is the main purpose of this passage?",
+                        options: [
+                            "To provide facts about creatures living in the deep ocean",
+                            "To persuade people to go scuba diving in the midnight zone",
+                            "To tell a scary fictional story about a sea monster",
+                            "To explain how humans can catch an anglerfish"
+                        ],
+                        correctIndex: 0,
+                        explanation: "The passage is an informational text. Its purpose is to teach the reader true facts about the midnight zone and how animals survive there using adaptations like bioluminescence."
+                    }
+                ]
+            },
+            {
+                id: "passage3",
+                title: "Passage 3: The Two Travelers and the Bear",
+                type: "Fable",
+                text: "Two friends, Elias and Samuel, were walking together through a dense, shadowy forest. They had been boasting earlier about their bravery and how they would always protect each other. Suddenly, the peaceful sounds of the woods were shattered as a massive brown bear crashed through the bushes directly into their path. The beast stood on its hind legs, towering over them with a terrifying roar. Elias, forgetting his promises of bravery, panicked. He instantly sprinted to the nearest tall oak tree, scrambled up the rough bark, and hid himself securely in the high leafy branches, leaving his friend behind. Samuel, realizing he could not possibly fight the massive bear alone and having no time to climb, remembered an old piece of advice. He threw himself flat on the dirt path, closed his eyes tightly, and held his breath. The huge bear lumbered over to him, its heavy paws shaking the ground. It sniffed Samuel's face and ears, its hot breath tickling the man's neck. Thinking the unmoving man was already dead, the bear grunted in disinterest and ambled away into the underbrush, because it is said bears prefer fresh prey and will not touch a dead body. When the coast was completely clear, Elias climbed down from his safe tree. He chuckled nervously, trying to lighten the mood, and asked, 'What did the bear whisper in your ear?' Samuel dusted the dirt off his clothes and glared at his companion. He replied coldly, 'He told me never to travel with a boastful friend who abandons me at the first sign of danger.'",
+                questions: [
+                    {
+                        id: "p3q1",
+                        question: "1. Why did Samuel (the second man) pretend to be dead on the ground?",
+                        options: [
+                            "He was tired from the long walk.",
+                            "He knew he couldn't fight the bear and didn't have time to climb.",
+                            "He wanted to hide in the dirt so the bear couldn't see him.",
+                            "He thought the bear was friendly and wanted to play."
+                        ],
+                        correctIndex: 1,
+                        explanation: "The story says Samuel 'realized he could not possibly fight the massive bear alone and having no time to climb,' so throwing himself flat on the ground was his only option for survival."
+                    },
+                    {
+                        id: "p3q2",
+                        question: "2. What does Samuel mean by his reply at the end of the story?",
+                        options: [
+                            "The bear actually spoke English to him.",
+                            "He wants to learn more about bear behavior.",
+                            "He thought his friend's joke was very funny.",
+                            "He realized his companion is selfish and not a true friend."
+                        ],
+                        correctIndex: 3,
+                        explanation: "By saying the bear advised him 'never to travel with a boastful friend who abandons me,' Samuel is criticizing his companion, Elias, for selfishly running away to save himself."
+                    },
+                    {
+                        id: "p3q3",
+                        question: "3. What is the main lesson or theme of this story?",
+                        options: [
+                            "Bears are dangerous animals that you should avoid.",
+                            "Always learn how to climb trees quickly.",
+                            "True friends stick by you in times of trouble.",
+                            "You should never walk in the forest without a map."
+                        ],
+                        correctIndex: 2,
+                        explanation: "This is a classic fable about loyalty. The story teaches us that a real friend won't abandon you when things get difficult or dangerous, despite whatever promises they made when things were easy."
+                    }
+                ]
+            }
+        ];
+
+        // Function to render the HTML structure
+        function renderApp() {
+            const container = document.getElementById('app-container');
+            
+            quizData.forEach((section, sectionIndex) => {
+                // Create section wrapper
+                const sectionDiv = document.createElement('section');
+                sectionDiv.className = 'bg-white rounded-xl shadow-lg p-6 md:p-8 border-t-4 border-blue-500';
+
+                // Passage Header
+                const header = document.createElement('div');
+                header.className = 'mb-6';
+                header.innerHTML = `
+                    <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded uppercase tracking-wide mb-2">${section.type}</span>
+                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800">${section.title}</h2>
+                `;
+                sectionDiv.appendChild(header);
+
+                // Passage Text
+                const textParagraph = document.createElement('p');
+                textParagraph.className = 'text-lg leading-relaxed text-slate-700 mb-8 p-5 bg-slate-50 rounded-lg border border-slate-200 shadow-inner';
+                textParagraph.innerText = section.text;
+                sectionDiv.appendChild(textParagraph);
+
+                // Form for questions
+                const form = document.createElement('form');
+                form.id = `form-${section.id}`;
+                form.onsubmit = (e) => handleFormSubmit(e, section.id, sectionIndex);
+
+                // Questions
+                section.questions.forEach((q, qIndex) => {
+                    const questionDiv = document.createElement('div');
+                    questionDiv.className = 'mb-8 pl-4 border-l-4 border-slate-200';
+
+                    const qTitle = document.createElement('h3');
+                    qTitle.className = 'text-xl font-semibold mb-3 text-slate-800';
+                    qTitle.innerText = q.question;
+                    questionDiv.appendChild(qTitle);
+
+                    const optionsDiv = document.createElement('div');
+                    optionsDiv.className = 'space-y-3';
+
+                    q.options.forEach((opt, optIndex) => {
+                        const label = document.createElement('label');
+                        label.className = `flex items-start p-3 border border-slate-300 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors option-label-${q.id}`;
+                        label.id = `label-${q.id}-${optIndex}`;
+
+                        const input = document.createElement('input');
+                        input.type = 'radio';
+                        input.name = q.id;
+                        input.value = optIndex;
+                        input.className = 'mt-1 w-4 h-4 text-blue-600 bg-slate-100 border-slate-300 focus:ring-blue-500 cursor-pointer';
+                        input.required = true;
+
+                        const span = document.createElement('span');
+                        span.className = 'ml-3 text-slate-700 font-medium';
+                        span.innerText = opt;
+
+                        label.appendChild(input);
+                        label.appendChild(span);
+                        optionsDiv.appendChild(label);
+                    });
+                    questionDiv.appendChild(optionsDiv);
+
+                    // Explanation Box (Hidden initially)
+                    const expDiv = document.createElement('div');
+                    expDiv.id = `exp-${q.id}`;
+                    expDiv.className = 'explanation mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg text-blue-900 shadow-sm';
+                    expDiv.innerHTML = `<span class="font-bold">Explanation:</span> ${q.explanation}`;
+                    questionDiv.appendChild(expDiv);
+
+                    form.appendChild(questionDiv);
+                });
+
+                // Results Summary Box (Hidden initially)
+                const resultsDiv = document.createElement('div');
+                resultsDiv.id = `results-${section.id}`;
+                resultsDiv.className = 'hidden mb-6 p-4 rounded-lg font-bold text-lg text-center shadow-sm';
+                form.appendChild(resultsDiv);
+
+                // Submit Button
+                const btnContainer = document.createElement('div');
+                btnContainer.className = 'text-center mt-6';
+                const submitBtn = document.createElement('button');
+                submitBtn.type = 'submit';
+                submitBtn.id = `btn-${section.id}`;
+                submitBtn.className = 'bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-md transition-transform transform hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-4 focus:ring-blue-300';
+                submitBtn.innerText = 'Check Answers';
+                btnContainer.appendChild(submitBtn);
+                form.appendChild(btnContainer);
+
+                sectionDiv.appendChild(form);
+                container.appendChild(sectionDiv);
+            });
+        }
+
+        // Logic to handle form submission, grading, and explanations
+        function handleFormSubmit(e, sectionId, sectionIndex) {
+            e.preventDefault();
+            
+            const form = document.getElementById(`form-${sectionId}`);
+            const formData = new FormData(form);
+            const sectionData = quizData[sectionIndex];
+            
+            let score = 0;
+            const totalQuestions = sectionData.questions.length;
+
+            sectionData.questions.forEach(q => {
+                const selectedVal = parseInt(formData.get(q.id));
+                const correctVal = q.correctIndex;
+                
+                // Disable all labels for this question so they can't be changed after grading
+                const allLabels = document.querySelectorAll(`.option-label-${q.id}`);
+                allLabels.forEach(label => label.classList.add('disabled-label'));
+
+                // Style the selected and correct answers
+                if (selectedVal === correctVal) {
+                    score++;
+                    document.getElementById(`label-${q.id}-${selectedVal}`).classList.add('correct-answer');
+                } else {
+                    document.getElementById(`label-${q.id}-${selectedVal}`).classList.add('wrong-answer');
+                    // Highlight the correct one so they know what it was
+                    document.getElementById(`label-${q.id}-${correctVal}`).classList.add('correct-answer');
+                }
+
+                // Show Explanation
+                document.getElementById(`exp-${q.id}`).classList.add('show-explanation');
+            });
+
+            // Hide the submit button
+            document.getElementById(`btn-${sectionId}`).style.display = 'none';
+
+            // Show results summary
+            const resultsDiv = document.getElementById(`results-${sectionId}`);
+            resultsDiv.classList.remove('hidden');
+            if (score === totalQuestions) {
+                resultsDiv.classList.add('bg-green-100', 'text-green-800', 'border', 'border-green-300');
+                resultsDiv.innerText = `Great job! You scored ${score} out of ${totalQuestions}! Read the explanations below.`;
+            } else if (score > 0) {
+                resultsDiv.classList.add('bg-yellow-100', 'text-yellow-800', 'border', 'border-yellow-300');
+                resultsDiv.innerText = `You scored ${score} out of ${totalQuestions}. Review the explanations below to see what you missed.`;
+            } else {
+                resultsDiv.classList.add('bg-red-100', 'text-red-800', 'border', 'border-red-300');
+                resultsDiv.innerText = `You scored ${score} out of ${totalQuestions}. Make sure to read the explanations carefully to learn the correct answers.`;
+            }
+        }
+
+        // Initialize App
+        window.onload = renderApp;
+    </script>
+</body>
+</html>
