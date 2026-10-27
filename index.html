@@ -1,321 +1,955 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>6th Grade Reading Comprehension</title>
-    <!-- Tailwind CSS for styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        body { font-family: 'Inter', sans-serif; }
-        .explanation { display: none; }
-        .show-explanation { display: block; }
-        .correct-answer { background-color: #dcfce7; border-color: #22c55e; color: #166534; }
-        .wrong-answer { background-color: #fee2e2; border-color: #ef4444; color: #991b1b; }
-        .disabled-label { pointer-events: none; opacity: 0.8; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ethan's 7th Grade English Assessment</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    h1, h2, h3, .font-heading {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+  </style>
 </head>
-<body class="bg-slate-100 text-slate-800 min-h-screen p-4 md:p-8">
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
 
-    <header class="max-w-4xl mx-auto mb-10 text-center">
-        <h1 class="text-4xl md:text-5xl font-bold text-blue-700 mb-4">Reading Comprehension Practice</h1>
-        <p class="text-lg text-slate-600">Read the passages carefully and answer the questions that follow. Good luck!</p>
-    </header>
+  <!-- Top Header Navigation -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white shadow-md shadow-indigo-100 font-bold text-lg">
+          7E
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Grade 7 English Targeted Practice</h1>
+          <p class="text-xs text-slate-500">Student: <span class="font-semibold text-indigo-600">Ethan</span> • Focus: Grammar & Writing Strategies</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-2">
+        <span id="header-badge" class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200">
+          Targeted Level 2
+        </span>
+      </div>
+    </div>
+  </header>
 
-    <main id="app-container" class="max-w-4xl mx-auto space-y-12">
-        <!-- Content will be injected here by JavaScript -->
-    </main>
+  <!-- Main Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col justify-center">
 
-    <footer class="max-w-4xl mx-auto mt-12 py-6 text-center text-slate-500 border-t border-slate-300">
-        <p>&copy; 2026 Educational Reading Tools</p>
-    </footer>
+    <!-- Screen 1: Welcome & Setup Screen -->
+    <section id="welcome-screen" class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-xl shadow-slate-200/50 transition-all">
+      <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-indigo-50 text-indigo-700 text-xs font-bold uppercase tracking-wider mb-4">
+        <span>🎯 Targeted Practice for Ethan</span>
+      </div>
+      <h2 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-4">
+        Level 2: Mastering Grammar & Writing!
+      </h2>
+      <p class="text-slate-600 leading-relaxed text-base sm:text-lg mb-6">
+        Great effort on your first assessment! You nailed the vocabulary and figurative language with a perfect 100%. This customized 15-question follow-up gives you targeted practice on <strong>subject-verb agreement</strong>, <strong>pronoun rules</strong>, <strong>comma splices</strong>, and <strong>thesis statements</strong> so you can master 7th-grade English.
+      </p>
 
-    <script>
-        // Data for the reading passages and questions
-        const quizData = [
-            {
-                id: "passage1",
-                title: "Passage 1: The Hidden Room",
-                type: "Fiction",
-                text: "Leo loved the old town library. It was a massive, quiet place filled with the musty smell of old paper, polished wood, and dust motes dancing in the slanted sunlight. One rainy afternoon, while searching for a book on ancient Egyptian hieroglyphics in a forgotten, dimly lit corner of the basement, he noticed something unusual. A thick, leather-bound book was sticking out slightly from the bottom shelf. It had no title on its cracked spine. When Leo gently pulled it, the book didn't come out. Instead, the entire heavy oak bookshelf gave a soft click, groaned on hidden hinges, and swung outward like a heavy door. Behind it lay a narrow hallway illuminated by flickering wall sconces. His heart pounded with a mix of fear and excitement as he stepped inside. The air was much cooler here, and the walls were lined with strange, glowing maps and glass jars filled with unusual objects. He realized he hadn't just found a secret room; he had stumbled into a hidden archive that had been sealed away for decades.",
-                questions: [
-                    {
-                        id: "p1q1",
-                        question: "1. What does the word 'musty' most likely mean in the passage?",
-                        options: [
-                            "Sweet and smelling like fresh flowers",
-                            "Smelling old, stale, and slightly damp",
-                            "Bright and very colorful",
-                            "Loud, noisy, and distracting"
-                        ],
-                        correctIndex: 1,
-                        explanation: "The passage pairs 'musty' with the smell of 'old paper' and 'dust' in an old library basement. This context clue helps us understand that 'musty' means smelling old and stale."
-                    },
-                    {
-                        id: "p1q2",
-                        question: "2. What action caused the bookshelf to swing outward?",
-                        options: [
-                            "Leo pushed a secret button on the wall.",
-                            "The librarian used a special key.",
-                            "Leo pulled on a thick book with no title.",
-                            "The wind from the rainstorm blew it open."
-                        ],
-                        correctIndex: 2,
-                        explanation: "The text explicitly states: 'When Leo gently pulled it [the thick, leather-bound book... with no title], the entire heavy oak bookshelf gave a soft click... and swung outward...'"
-                    },
-                    {
-                        id: "p1q3",
-                        question: "3. How did Leo feel when he discovered the hallway?",
-                        options: [
-                            "Bored and ready to go home",
-                            "Terrified and wanting to run away",
-                            "Angry at the librarian for hiding it",
-                            "Excited and curious to explore"
-                        ],
-                        correctIndex: 3,
-                        explanation: "The passage tells us that 'His heart pounded with a mix of fear and excitement as he stepped inside.' Even though he was a little scared, his willingness to step inside shows he was thrilled and curious to explore the hidden archive."
-                    }
-                ]
-            },
-            {
-                id: "passage2",
-                title: "Passage 2: Life in the Deep Dark",
-                type: "Informational Text",
-                text: "The ocean is incredibly deep, and the deepest parts are completely dark. Sunlight can only penetrate so far through the water. Once you pass about 3,300 feet below the surface, you enter the 'midnight zone.' Down here, the water temperature is near freezing, and the pressure from the weight of the water above is strong enough to crush a human-made submarine. You might think nothing could survive in such a harsh, pitch-black environment, but the deep sea is actually teeming with bizarre and amazing creatures. Many of these animals have adapted to the darkness by using bioluminescence, which is the ability to produce their own light through complex chemical reactions inside their bodies. For example, the female anglerfish has a glowing, fleshy bulb that dangles in front of its toothy mouth like a fishing lure. It uses this bright, neon-blue light in the dark water to attract smaller, curious fish right into its jaws. Other creatures, like the vampire squid, squirt a cloud of glowing blue ink to confuse predators so they can quickly escape into the shadows.",
-                questions: [
-                    {
-                        id: "p2q1",
-                        question: "1. According to the passage, what is bioluminescence?",
-                        options: [
-                            "A dark zone deep in the ocean",
-                            "The ability of a living thing to produce its own light",
-                            "A type of deep-sea plant that fish eat",
-                            "A way for fish to swim faster in cold water"
-                        ],
-                        correctIndex: 1,
-                        explanation: "The passage directly defines the word for the reader: 'bioluminescence, which is the ability to produce their own light through complex chemical reactions...'"
-                    },
-                    {
-                        id: "p2q2",
-                        question: "2. Why does the anglerfish use a glowing body part?",
-                        options: [
-                            "To see where it is going in the dark",
-                            "To communicate with other anglerfish",
-                            "To scare away larger predators",
-                            "To attract smaller fish to eat"
-                        ],
-                        correctIndex: 3,
-                        explanation: "The text explains that the anglerfish uses its light 'like a fishing lure' to 'attract smaller, curious fish right into its jaws.'"
-                    },
-                    {
-                        id: "p2q3",
-                        question: "3. What is the main purpose of this passage?",
-                        options: [
-                            "To provide facts about creatures living in the deep ocean",
-                            "To persuade people to go scuba diving in the midnight zone",
-                            "To tell a scary fictional story about a sea monster",
-                            "To explain how humans can catch an anglerfish"
-                        ],
-                        correctIndex: 0,
-                        explanation: "The passage is an informational text. Its purpose is to teach the reader true facts about the midnight zone and how animals survive there using adaptations like bioluminescence."
-                    }
-                ]
-            },
-            {
-                id: "passage3",
-                title: "Passage 3: The Two Travelers and the Bear",
-                type: "Fable",
-                text: "Two friends, Elias and Samuel, were walking together through a dense, shadowy forest. They had been boasting earlier about their bravery and how they would always protect each other. Suddenly, the peaceful sounds of the woods were shattered as a massive brown bear crashed through the bushes directly into their path. The beast stood on its hind legs, towering over them with a terrifying roar. Elias, forgetting his promises of bravery, panicked. He instantly sprinted to the nearest tall oak tree, scrambled up the rough bark, and hid himself securely in the high leafy branches, leaving his friend behind. Samuel, realizing he could not possibly fight the massive bear alone and having no time to climb, remembered an old piece of advice. He threw himself flat on the dirt path, closed his eyes tightly, and held his breath. The huge bear lumbered over to him, its heavy paws shaking the ground. It sniffed Samuel's face and ears, its hot breath tickling the man's neck. Thinking the unmoving man was already dead, the bear grunted in disinterest and ambled away into the underbrush, because it is said bears prefer fresh prey and will not touch a dead body. When the coast was completely clear, Elias climbed down from his safe tree. He chuckled nervously, trying to lighten the mood, and asked, 'What did the bear whisper in your ear?' Samuel dusted the dirt off his clothes and glared at his companion. He replied coldly, 'He told me never to travel with a boastful friend who abandons me at the first sign of danger.'",
-                questions: [
-                    {
-                        id: "p3q1",
-                        question: "1. Why did Samuel (the second man) pretend to be dead on the ground?",
-                        options: [
-                            "He was tired from the long walk.",
-                            "He knew he couldn't fight the bear and didn't have time to climb.",
-                            "He wanted to hide in the dirt so the bear couldn't see him.",
-                            "He thought the bear was friendly and wanted to play."
-                        ],
-                        correctIndex: 1,
-                        explanation: "The story says Samuel 'realized he could not possibly fight the massive bear alone and having no time to climb,' so throwing himself flat on the ground was his only option for survival."
-                    },
-                    {
-                        id: "p3q2",
-                        question: "2. What does Samuel mean by his reply at the end of the story?",
-                        options: [
-                            "The bear actually spoke English to him.",
-                            "He wants to learn more about bear behavior.",
-                            "He thought his friend's joke was very funny.",
-                            "He realized his companion is selfish and not a true friend."
-                        ],
-                        correctIndex: 3,
-                        explanation: "By saying the bear advised him 'never to travel with a boastful friend who abandons me,' Samuel is criticizing his companion, Elias, for selfishly running away to save himself."
-                    },
-                    {
-                        id: "p3q3",
-                        question: "3. What is the main lesson or theme of this story?",
-                        options: [
-                            "Bears are dangerous animals that you should avoid.",
-                            "Always learn how to climb trees quickly.",
-                            "True friends stick by you in times of trouble.",
-                            "You should never walk in the forest without a map."
-                        ],
-                        correctIndex: 2,
-                        explanation: "This is a classic fable about loyalty. The story teaches us that a real friend won't abandon you when things get difficult or dangerous, despite whatever promises they made when things were easy."
-                    }
-                ]
-            }
-        ];
+      <!-- Skills Covered Pills -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200/80 flex items-center space-x-3">
+          <span class="w-8 h-8 rounded-lg bg-amber-200 text-amber-800 flex items-center justify-center font-bold text-sm">🔍</span>
+          <div>
+            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Subject-Verb Traps</h3>
+            <p class="text-xs text-slate-500">Ignoring prepositional phrase distractors</p>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-indigo-50 border border-indigo-200/80 flex items-center space-x-3">
+          <span class="w-8 h-8 rounded-lg bg-indigo-200 text-indigo-800 flex items-center justify-center font-bold text-sm">👥</span>
+          <div>
+            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Pronoun Agreement</h3>
+            <p class="text-xs text-slate-500">Choosing "between you and me" & subject pronouns</p>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-rose-50 border border-rose-200/80 flex items-center space-x-3">
+          <span class="w-8 h-8 rounded-lg bg-rose-200 text-rose-800 flex items-center justify-center font-bold text-sm">⚡</span>
+          <div>
+            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Fragments & Run-Ons</h3>
+            <p class="text-xs text-slate-500">Fixing comma splices with FANBOYS</p>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200/80 flex items-center space-x-3">
+          <span class="w-8 h-8 rounded-lg bg-emerald-200 text-emerald-800 flex items-center justify-center font-bold text-sm">📝</span>
+          <div>
+            <h3 class="text-xs font-bold text-slate-800 uppercase tracking-wide">Essay Structure & Transitions</h3>
+            <p class="text-xs text-slate-500">3-prong thesis statements & contrast words</p>
+          </div>
+        </div>
+      </div>
 
-        // Function to render the HTML structure
-        function renderApp() {
-            const container = document.getElementById('app-container');
-            
-            quizData.forEach((section, sectionIndex) => {
-                // Create section wrapper
-                const sectionDiv = document.createElement('section');
-                sectionDiv.className = 'bg-white rounded-xl shadow-lg p-6 md:p-8 border-t-4 border-blue-500';
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
+        <div class="text-xs text-slate-500 flex items-center space-x-2">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>15 Targeted Questions • Step-by-Step Explanations</span>
+        </div>
+        <button id="start-btn" class="w-full sm:w-auto px-8 py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-200 transition-all hover:scale-[1.02] active:scale-[0.98] text-center">
+          Start Targeted Practice →
+        </button>
+      </div>
+    </section>
 
-                // Passage Header
-                const header = document.createElement('div');
-                header.className = 'mb-6';
-                header.innerHTML = `
-                    <span class="inline-block bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded uppercase tracking-wide mb-2">${section.type}</span>
-                    <h2 class="text-2xl md:text-3xl font-bold text-slate-800">${section.title}</h2>
-                `;
-                sectionDiv.appendChild(header);
+    <!-- Screen 2: Interactive Question Screen -->
+    <section id="quiz-screen" class="hidden flex-col gap-4">
+      
+      <!-- Progress Bar & Question Info Header -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col gap-2.5">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-600">
+          <div class="flex items-center space-x-2">
+            <span id="current-category" class="px-2.5 py-1 rounded-md bg-indigo-50 text-indigo-700 text-[11px] font-semibold tracking-wide uppercase">
+              Category
+            </span>
+            <span id="q-counter">Question 1 of 15</span>
+          </div>
+          <div class="text-slate-500">
+            Current Score: <span id="running-score" class="font-bold text-slate-900">0</span> / <span id="answered-count">0</span>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+          <div id="progress-bar-fill" class="bg-indigo-600 h-full w-0 transition-all duration-300 ease-out rounded-full"></div>
+        </div>
+      </div>
 
-                // Passage Text
-                const textParagraph = document.createElement('p');
-                textParagraph.className = 'text-lg leading-relaxed text-slate-700 mb-8 p-5 bg-slate-50 rounded-lg border border-slate-200 shadow-inner';
-                textParagraph.innerText = section.text;
-                sectionDiv.appendChild(textParagraph);
+      <!-- Question Box -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl shadow-slate-200/50 flex flex-col gap-6">
+        
+        <!-- Reading Passage (if applicable) -->
+        <div id="passage-container" class="hidden bg-slate-50 border-l-4 border-indigo-500 p-4 rounded-r-xl text-slate-700 text-sm sm:text-base leading-relaxed italic">
+          <span class="block not-italic text-xs font-bold uppercase tracking-wider text-indigo-700 mb-1">Passage Excerpt:</span>
+          <p id="passage-text"></p>
+        </div>
 
-                // Form for questions
-                const form = document.createElement('form');
-                form.id = `form-${section.id}`;
-                form.onsubmit = (e) => handleFormSubmit(e, section.id, sectionIndex);
+        <!-- Question Prompt -->
+        <div>
+          <h2 id="question-prompt" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+            Question prompt goes here...
+          </h2>
+        </div>
 
-                // Questions
-                section.questions.forEach((q, qIndex) => {
-                    const questionDiv = document.createElement('div');
-                    questionDiv.className = 'mb-8 pl-4 border-l-4 border-slate-200';
+        <!-- Multiple Choice Options -->
+        <div id="options-container" class="grid grid-cols-1 gap-3">
+          <!-- Dynamic buttons inserted here -->
+        </div>
 
-                    const qTitle = document.createElement('h3');
-                    qTitle.className = 'text-xl font-semibold mb-3 text-slate-800';
-                    qTitle.innerText = q.question;
-                    questionDiv.appendChild(qTitle);
+        <!-- Action / Submit Button Area -->
+        <div id="action-bar" class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-100">
+          <p id="selection-warning" class="text-xs text-rose-500 font-semibold hidden">
+            ⚠️ Please choose an answer option before checking.
+          </p>
+          <div class="ml-auto w-full sm:w-auto flex items-center justify-end space-x-3">
+            <button id="submit-answer-btn" class="w-full sm:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition-all disabled:opacity-50 disabled:pointer-events-none">
+              Check Answer
+            </button>
+            <button id="next-question-btn" class="hidden w-full sm:w-auto px-6 py-3 bg-slate-900 hover:bg-black text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center space-x-2">
+              <span>Next Question</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </button>
+          </div>
+        </div>
 
-                    const optionsDiv = document.createElement('div');
-                    optionsDiv.className = 'space-y-3';
+        <!-- Explanation Feedback Box (Hidden initially) -->
+        <div id="explanation-box" class="hidden rounded-2xl p-5 border transition-all">
+          <div class="flex items-start space-x-3">
+            <div id="feedback-icon" class="text-2xl flex-shrink-0 mt-0.5"></div>
+            <div class="flex-1">
+              <h3 id="feedback-title" class="text-base font-bold mb-1">Feedback Title</h3>
+              <p id="feedback-explanation" class="text-sm leading-relaxed text-slate-700 mb-3"></p>
+              
+              <!-- Diagnostic why others are wrong / breakdown -->
+              <div id="feedback-details" class="text-xs bg-white/70 p-3 rounded-xl border border-slate-200/60 text-slate-600 space-y-1">
+              </div>
+            </div>
+          </div>
+        </div>
 
-                    q.options.forEach((opt, optIndex) => {
-                        const label = document.createElement('label');
-                        label.className = `flex items-start p-3 border border-slate-300 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors option-label-${q.id}`;
-                        label.id = `label-${q.id}-${optIndex}`;
+      </div>
+    </section>
 
-                        const input = document.createElement('input');
-                        input.type = 'radio';
-                        input.name = q.id;
-                        input.value = optIndex;
-                        input.className = 'mt-1 w-4 h-4 text-blue-600 bg-slate-100 border-slate-300 focus:ring-blue-500 cursor-pointer';
-                        input.required = true;
+    <!-- Screen 3: Results & Tutor Diagnostic Report -->
+    <section id="results-screen" class="hidden flex-col gap-6">
+      
+      <!-- Overview Card -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl shadow-slate-200/50">
+        <div class="text-center max-w-xl mx-auto mb-8">
+          <div id="results-badge" class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-3 bg-indigo-50 text-indigo-700">
+            Assessment Complete!
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mb-2">Ethan's Grade 7 Diagnostic Results</h2>
+          <p class="text-slate-600 text-sm sm:text-base">
+            Here is the breakdown of Ethan's performance based on 7th Grade English Language Arts expectations.
+          </p>
+        </div>
 
-                        const span = document.createElement('span');
-                        span.className = 'ml-3 text-slate-700 font-medium';
-                        span.innerText = opt;
+        <!-- Score Highlights -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Overall Score</span>
+            <div class="mt-2 text-4xl font-extrabold text-slate-900">
+              <span id="final-score-raw">0</span><span class="text-xl text-slate-400 font-normal">/15</span>
+            </div>
+            <span id="final-percentage" class="text-sm font-bold text-indigo-600">0%</span>
+          </div>
 
-                        label.appendChild(input);
-                        label.appendChild(span);
-                        optionsDiv.appendChild(label);
-                    });
-                    questionDiv.appendChild(optionsDiv);
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Performance Level</span>
+            <div id="performance-level-text" class="mt-2 text-xl font-bold text-slate-800">
+              Assessing...
+            </div>
+            <span id="performance-subtext" class="text-xs text-slate-500">Based on LAUSD standard benchmarks</span>
+          </div>
 
-                    // Explanation Box (Hidden initially)
-                    const expDiv = document.createElement('div');
-                    expDiv.id = `exp-${q.id}`;
-                    expDiv.className = 'explanation mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg text-blue-900 shadow-sm';
-                    expDiv.innerHTML = `<span class="font-bold">Explanation:</span> ${q.explanation}`;
-                    questionDiv.appendChild(expDiv);
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5 text-center">
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Accuracy Status</span>
+            <div id="pass-fail-badge" class="mt-2 inline-flex px-3 py-1 rounded-full text-sm font-bold bg-emerald-100 text-emerald-800">
+              Ready for Review
+            </div>
+            <p class="text-xs text-slate-500 mt-2">Target for mastery is 75%+</p>
+          </div>
+        </div>
 
-                    form.appendChild(questionDiv);
-                });
+        <!-- Category Skill Breakdown -->
+        <h3 class="text-base font-bold text-slate-900 uppercase tracking-wide text-xs mb-3">Skill Category Analysis:</h3>
+        <div id="category-breakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+          <!-- Dynamically populated -->
+        </div>
 
-                // Results Summary Box (Hidden initially)
-                const resultsDiv = document.createElement('div');
-                resultsDiv.id = `results-${section.id}`;
-                resultsDiv.className = 'hidden mb-6 p-4 rounded-lg font-bold text-lg text-center shadow-sm';
-                form.appendChild(resultsDiv);
+        <!-- Tutor Action Plan & Teaching Notes -->
+        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-5 sm:p-6 mb-8">
+          <div class="flex items-center space-x-2 text-amber-900 font-bold text-sm uppercase tracking-wide mb-2">
+            <span>📋</span>
+            <span>Tutor Notes & Progress Tracker:</span>
+          </div>
+          <div id="tutor-recommendations" class="text-sm text-amber-950 space-y-2 leading-relaxed">
+            <!-- Dynamically populated recommendations -->
+          </div>
+        </div>
 
-                // Submit Button
-                const btnContainer = document.createElement('div');
-                btnContainer.className = 'text-center mt-6';
-                const submitBtn = document.createElement('button');
-                submitBtn.type = 'submit';
-                submitBtn.id = `btn-${section.id}`;
-                submitBtn.className = 'bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-md transition-transform transform hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus:ring-4 focus:ring-blue-300';
-                submitBtn.innerText = 'Check Answers';
-                btnContainer.appendChild(submitBtn);
-                form.appendChild(btnContainer);
+        <!-- Action Buttons -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-100">
+          <button id="toggle-review-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl border border-slate-300 font-bold text-slate-700 hover:bg-slate-50 transition-all flex items-center justify-center space-x-2">
+            <span>📝 Review All 15 Answers</span>
+          </button>
+          <div class="flex gap-2 w-full sm:w-auto">
+            <button id="print-results-btn" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-slate-700 transition-all text-sm">
+              🖨️ Print / Save PDF
+            </button>
+            <button id="retake-test-btn" class="w-full sm:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition-all text-sm">
+              🔄 Retake Test
+            </button>
+          </div>
+        </div>
 
-                sectionDiv.appendChild(form);
-                container.appendChild(sectionDiv);
-            });
+      </div>
+
+      <!-- Detailed Answer-by-Answer Review Container -->
+      <div id="full-review-container" class="hidden flex-col gap-4">
+        <h3 class="text-lg font-bold text-slate-900">Complete Question Review</h3>
+        <div id="review-list" class="space-y-4">
+          <!-- Dynamically populated with each question review -->
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    const questionsData = [
+      {
+        id: 1,
+        category: "Grammar & Conventions",
+        passage: null,
+        prompt: "Which sentence has correct subject-verb agreement?",
+        options: [
+          { key: "A", text: "A bouquet of fresh yellow sunflowers brighten up the entire living room." },
+          { key: "B", text: "A bouquet of fresh yellow sunflowers brightens up the entire living room." },
+          { key: "C", text: "A bouquet of fresh yellow sunflowers are brightening up the entire living room." },
+          { key: "D", text: "A bouquet of fresh yellow sunflowers were bright in the living room." }
+        ],
+        correct: "B",
+        explanation: "The true subject is the singular noun 'bouquet.' The phrase 'of fresh yellow sunflowers' is a prepositional phrase modifying the bouquet. When you cross out the prepositional phrase, the singular subject matches the singular verb: 'A bouquet... brightens.'",
+        wrongExplanations: {
+          "A": "You likely looked at 'sunflowers' right before the verb! But 'of fresh yellow sunflowers' is just a prepositional phrase describing the bouquet. The real subject is 'bouquet' (singular), which requires 'brightens' with an -s.",
+          "C": "'Are' is a plural verb. Don't let the plural word 'sunflowers' trick you; the singular subject 'bouquet' needs 'is brightening.'",
+          "D": "'Were' is plural past tense and still fails to agree with the singular subject 'bouquet' (it would need to be 'was')."
+        }
+      },
+      {
+        id: 2,
+        category: "Grammar & Conventions",
+        passage: null,
+        prompt: "Which pronoun correctly completes the sentence below?\n\n'The science teacher handed the microscope slides directly to Brandon and __________.'",
+        options: [
+          { key: "A", text: "I" },
+          { key: "B", text: "me" },
+          { key: "C", text: "he" },
+          { key: "D", text: "myself" }
+        ],
+        correct: "B",
+        explanation: "The preposition 'to' takes an object pronoun ('to me'). An easy test: remove 'Brandon and' from the sentence: 'The teacher handed the slides directly to me.' You would never say 'handed slides to I.'",
+        wrongExplanations: {
+          "A": "Here is the golden rule: drop 'Brandon and' and read it aloud: 'The teacher handed slides to I.' That sounds wrong because 'to' is a preposition that requires the object pronoun 'me.'",
+          "C": "'He' is a subject pronoun (like 'I' or 'she'). After a preposition like 'to', you must use an object pronoun ('him' or 'me').",
+          "D": "'Myself' can only be used when 'I' is already the subject performing the action (e.g., 'I solved the riddle myself'). It cannot replace 'me' after a preposition."
+        }
+      },
+      {
+        id: 3,
+        category: "Grammar & Conventions",
+        passage: null,
+        prompt: "Which choice correctly fixes the comma splice in this sentence?\n\n'Ethan practiced his saxophone every afternoon, he earned first chair in the middle school band.'",
+        options: [
+          { key: "A", text: "Ethan practiced his saxophone every afternoon he earned first chair in the middle school band." },
+          { key: "B", text: "Ethan practiced his saxophone every afternoon, so he earned first chair in the middle school band." },
+          { key: "C", text: "Ethan practiced his saxophone every afternoon, because he earned first chair in the middle school band." },
+          { key: "D", text: "Ethan practiced his saxophone every afternoon, but he earned first chair in the middle school band." }
+        ],
+        correct: "B",
+        explanation: "Two independent clauses cannot be glued together with just a comma. Adding a comma plus the coordinating conjunction 'so' creates a proper compound sentence and reflects cause-and-effect.",
+        wrongExplanations: {
+          "A": "Removing the comma entirely produces a fused run-on sentence, which is still grammatically incorrect.",
+          "C": "'Because' reverses the cause and effect! Practicing caused him to earn first chair; he didn't practice as a result of already earning it.",
+          "D": "'But' is used to show contrast or surprise. Earning first chair is the expected reward of daily practice, not a contradiction."
+        }
+      },
+      {
+        id: 4,
+        category: "Grammar & Conventions",
+        passage: null,
+        prompt: "Which sentence has correct subject-verb agreement in an inverted sentence structure?",
+        options: [
+          { key: "A", text: "Inside the wooden cabinet sits two rare first-edition novels." },
+          { key: "B", text: "Inside the wooden cabinet sit two rare first-edition novels." },
+          { key: "C", text: "There is several new students joining our seventh-grade homeroom." },
+          { key: "D", text: "Here comes the cheerleaders running onto the football field." }
+        ],
+        correct: "B",
+        explanation: "In inverted sentences, the subject comes AFTER the verb. 'Inside the wooden cabinet' is a prepositional phrase showing location. The true subject is 'two rare first-edition novels' (plural), so it requires the plural verb 'sit.'",
+        wrongExplanations: {
+          "A": "'Cabinet' is not the subject; it's inside the prepositional phrase. The subject is 'two novels' (plural), so it needs the plural verb 'sit' (without an -s).",
+          "C": "The subject 'several new students' is plural, so it requires 'There are', not 'There is.'",
+          "D": "'Cheerleaders' is plural, so the verb should be 'Here come', not 'comes.'"
+        }
+      },
+      {
+        id: 5,
+        category: "Grammar & Conventions",
+        passage: null,
+        prompt: "Choose the sentence that uses apostrophes and possessive pronouns with 100% accuracy:",
+        options: [
+          { key: "A", text: "The robotic rover lost it's signal because the solar panels were dusty." },
+          { key: "B", text: "The students left they're backpacks outside the cafeteria door." },
+          { key: "C", text: "The red-tailed hawk spread its wings before swooping down toward its perch." },
+          { key: "D", text: "Whose going to volunteer to organize the library shelves today?" }
+        ],
+        correct: "C",
+        explanation: "'Its' (without an apostrophe) is the possessive pronoun showing ownership ('its wings', 'its perch'). 'It's' with an apostrophe is ALWAYS the contraction for 'it is.'",
+        wrongExplanations: {
+          "A": "'It's' means 'it is.' A rover cannot lose 'it is signal.' Possessive pronouns (its, his, hers, ours) never use apostrophes.",
+          "B": "'They're' is the contraction for 'they are' ('they left they are backpacks'). To show ownership of backpacks, you must use 'their.'",
+          "D": "'Whose' is possessive (e.g., 'Whose book is this?'). The contraction for 'Who is going' is 'Who's.'"
+        }
+      },
+      {
+        id: 6,
+        category: "Grammar & Conventions",
+        passage: null,
+        prompt: "Which choice represents a COMPLETE sentence rather than a dependent fragment?",
+        options: [
+          { key: "A", text: "Whenever the referee blew the whistle during the tense basketball game." },
+          { key: "B", text: "After studying two hours for the science test on tectonic plates." },
+          { key: "C", text: "Although the storm knocked out the power, our family played board games by candlelight." },
+          { key: "D", text: "Sprinting toward the school bus before the driver pulled away." }
+        ],
+        correct: "C",
+        explanation: "Choice C contains both a dependent clause ('Although the storm knocked out the power') AND a complete independent clause ('our family played board games by candlelight') with a subject and verb that can stand alone.",
+        wrongExplanations: {
+          "A": "This begins with the subordinating word 'Whenever' and leaves the thought hanging. What happened whenever the referee blew the whistle?",
+          "B": "This is a prepositional phrase fragment. It tells when, but doesn't tell who studied or what happened next.",
+          "D": "This is a participial phrase fragment ending in -ing. It lacks a main subject and a conjugated verb."
+        }
+      },
+      {
+        id: 7,
+        category: "Grammar & Conventions",
+        passage: null,
+        prompt: "Which sentence demonstrates correct subject pronoun usage?",
+        options: [
+          { key: "A", text: "Him and his cousin bought tickets to the Dodgers baseball game." },
+          { key: "B", text: "He and his cousin bought tickets to the Dodgers baseball game." },
+          { key: "C", text: "My brother and myself repaired the flat tire on my skateboard." },
+          { key: "D", text: "Her and Maya finished their homework project before dinner." }
+        ],
+        correct: "B",
+        explanation: "To check compound subjects, test the pronoun alone: 'He bought tickets' is correct. 'Him' and 'Her' are object pronouns and cannot perform the action as subjects.",
+        wrongExplanations: {
+          "A": "You would never say 'Him bought tickets.' Since he is doing the action, use the subject pronoun 'He.'",
+          "C": "'Myself' cannot serve as the subject. It should be 'My brother and I repaired the flat tire.'",
+          "D": "You wouldn't say 'Her finished their homework.' It must be 'She and Maya finished their homework.'"
+        }
+      },
+      {
+        id: 8,
+        category: "Writing Strategies",
+        passage: null,
+        prompt: "Ethan is writing an argumentative essay for English class arguing that middle school should start later in the morning. Which is the STRONGEST thesis statement?",
+        options: [
+          { key: "A", text: "In this essay, I am going to talk about why waking up early is difficult for teenagers." },
+          { key: "B", text: "LAUSD middle schools should move start times to 8:30 a.m. because later starts improve academic focus, reduce tardiness, and support teen mental health." },
+          { key: "C", text: "Classes start at 7:45 a.m. at our school, which means many students are sleepy in first period." },
+          { key: "D", text: "Many students like sleeping late, but most teachers prefer arriving to campus early." }
+        ],
+        correct: "B",
+        explanation: "A top-tier thesis statement clearly states a defensible position (move start times to 8:30 a.m.) and previews three specific, researchable supporting arguments (academic focus, tardiness, mental health).",
+        wrongExplanations: {
+          "A": "This is an announcement ('In this essay, I am going to talk about...') rather than a strong, persuasive claim.",
+          "C": "This is merely a factual observation about the current schedule, not an argument that proves a specific solution.",
+          "D": "This only presents two opinions without taking a firm stance or offering reasons for change."
+        }
+      },
+      {
+        id: 9,
+        category: "Writing Strategies",
+        passage: "Maya forgot to charge her school tablet overnight, and the battery shut down during fourth period. __________, she was unable to submit her science lab report before the bell rang.",
+        prompt: "Which transition word or phrase best completes the sentence to show CAUSE AND EFFECT (a direct result)?",
+        options: [
+          { key: "A", text: "As a consequence" },
+          { key: "B", text: "Nevertheless" },
+          { key: "C", text: "Similarly" },
+          { key: "D", text: "In contrast" }
+        ],
+        correct: "A",
+        explanation: "'As a consequence' signals that the second sentence happened as a direct result of the first sentence (the dead battery caused her to miss the submission deadline).",
+        wrongExplanations: {
+          "B": "'Nevertheless' means 'in spite of that' and introduces an unexpected twist (e.g., 'The battery died; nevertheless, she managed to borrow a spare charger').",
+          "C": "'Similarly' compares two alike events rather than showing a cause-and-effect relationship.",
+          "D": "'In contrast' compares two opposing things, but here sentence two is a direct outcome of sentence one."
+        }
+      },
+      {
+        id: 10,
+        category: "Writing Strategies",
+        passage: "Supporters claim that assigning daily homework reinforces classroom lessons and teaches time management. __________, research indicates that excessive homework causes chronic stress and deprives adolescents of essential sleep.",
+        prompt: "Which transition best introduces this counterargument to show CONTRAST?",
+        options: [
+          { key: "A", text: "Furthermore" },
+          { key: "B", text: "On the other hand" },
+          { key: "C", text: "For example" },
+          { key: "D", text: "In conclusion" }
+        ],
+        correct: "B",
+        explanation: "'On the other hand' signals a clear shift from the benefits of homework to the opposing evidence regarding stress and sleep loss.",
+        wrongExplanations: {
+          "A": "'Furthermore' adds another supporting reason in the same direction, but this second sentence opposes the first sentence.",
+          "C": "'For example' introduces evidence supporting the first claim, but the second sentence directly contradicts it.",
+          "D": "'In conclusion' belongs at the end of an entire essay, not in the middle of a paragraph introducing counter-evidence."
+        }
+      },
+      {
+        id: 11,
+        category: "Writing Strategies",
+        passage: "Urban community gardens transform vacant dirt lots into thriving green spaces. They provide neighborhood families with fresh organic produce and give students hands-on science learning outdoors. Furthermore, these shared plots bring diverse neighbors together to collaborate on community improvement.",
+        prompt: "Which sentence serves as the MOST effective concluding sentence for this paragraph?",
+        options: [
+          { key: "A", text: "In conclusion, dirt lots are usually filled with gravel, weeds, and broken glass." },
+          { key: "B", text: "Ultimately, community gardens nourish both the physical health and the social bonds of urban neighborhoods." },
+          { key: "C", text: "My cousin David planted tomatoes in his backyard last summer, and they grew very tall." },
+          { key: "D", text: "Some people dislike gardening because pulling weeds in July can be exhausting." }
+        ],
+        correct: "B",
+        explanation: "A strong concluding sentence synthesizes the main arguments of the paragraph (nutritious food + neighborhood connection) into a memorable takeaway without introducing random new facts.",
+        wrongExplanations: {
+          "A": "This focuses on negative trivia about dirt lots instead of summarizing the positive benefits described in the paragraph.",
+          "C": "This introduces a narrow, irrelevant personal story about David rather than concluding the whole topic.",
+          "D": "This introduces an opposing complaint about weeding at the very end of a positive paragraph, weakening the paragraph's unity."
+        }
+      },
+      {
+        id: 12,
+        category: "Reading Comprehension",
+        passage: "For decades, the Los Angeles River was encased in a 51-mile concrete channel designed solely to flush storm run-off quickly out to sea. However, modern revitalization projects are transforming sections of the river back into thriving natural ecosystems. Native willow trees and reeds have taken root in soft-bottom sections, while great blue herons and double-crested cormorants have returned to feed on freshwater fish. Today, bike paths, community parks, and seasonal kayak tours allow city residents to reconnect with a waterway that was once dismissed as a concrete drainage ditch.",
+        prompt: "What is the CENTRAL (main) idea of this passage?",
+        options: [
+          { key: "A", text: "Great blue herons and cormorants feed on small fish along the Los Angeles River." },
+          { key: "B", text: "The Los Angeles River was originally paved with concrete to prevent seasonal flooding." },
+          { key: "C", text: "Ongoing restoration efforts are successfully transforming the Los Angeles River from a concrete flood ditch into a vibrant ecological and community park." },
+          { key: "D", text: "Kayaking is the most exciting recreational activity available in Los Angeles." }
+        ],
+        correct: "C",
+        explanation: "The central idea covers the entire passage: how human efforts are changing the river from a concrete channel into a green environmental and community hub.",
+        wrongExplanations: {
+          "A": "This is a small supporting detail proving birds have returned, not the overarching message of the passage.",
+          "B": "This explains the river's past history, but misses the entire main focus of the passage: the modern revitalization.",
+          "D": "Kayaking is mentioned once as a recreational feature; it is not the main idea of the entire text."
+        }
+      },
+      {
+        id: 13,
+        category: "Reading Comprehension",
+        passage: "Coach Ramirez blew his whistle and held up the final track-meet roster. Mateo stood on his tiptoes at the edge of the circle, his fingers clutching the hem of his jersey until his knuckles turned chalk-white. When the coach finished calling out the four names for the relay team, Mateo's shoulders slumped, and he silently unlaced his running shoes and zipped them into the bottom of his gym bag without looking up.",
+        prompt: "Based on the text evidence, what can the reader infer about Mateo?",
+        options: [
+          { key: "A", text: "Mateo was selected as the fastest runner on the relay team." },
+          { key: "B", text: "Mateo did not make the relay team and felt deeply disappointed." },
+          { key: "C", text: "Mateo decided he would rather compete in the shot-put event." },
+          { key: "D", text: "Mateo was exhausted from running laps before tryouts." }
+        ],
+        correct: "B",
+        explanation: "The author uses body language clues—clutching his jersey anxiously, shoulders slumping after the names are read, and silently packing away his shoes without looking up—to show he was cut from the team.",
+        wrongExplanations: {
+          "A": "If he had made the team, he would be celebrating with his teammates, not slumping his shoulders and packing up his gear in silence.",
+          "C": "The text never mentions shot-put; packing away his spikes shows he is finished for the day.",
+          "D": "His reaction occurs specifically in response to the roster announcement, showing emotional disappointment rather than physical tiredness."
+        }
+      },
+      {
+        id: 14,
+        category: "Vocabulary & Context",
+        passage: "Despite losing the first two sets of the match and suffering from painful blisters, Serena remained resilient; she changed her strategy, chased down every shot, and rallied to win the tournament.",
+        prompt: "Based on the context clues, what does the word 'resilient' mean?",
+        options: [
+          { key: "A", text: "Easily discouraged and ready to give up under stress" },
+          { key: "B", text: "Hesitant and afraid to take risks in sports" },
+          { key: "C", text: "Able to recover quickly and persevere through difficulties" },
+          { key: "D", text: "Arrogant and dismissive of the opponent's talent" }
+        ],
+        correct: "C",
+        explanation: "The clues 'despite losing... and suffering from painful blisters,' 'changed her strategy,' and 'rallied to win' prove that being resilient means overcoming adversity and refusing to quit.",
+        wrongExplanations: {
+          "A": "This is the exact opposite of resilient. A resilient person fights through setbacks rather than quitting.",
+          "B": "Serena adapted her strategy and aggressively chased down every ball, showing courage rather than hesitation.",
+          "D": "Her comeback required determination and focus, not arrogance."
+        }
+      },
+      {
+        id: 15,
+        category: "Figurative Language",
+        passage: null,
+        prompt: "Which of the following sentences contains an example of HYPERBOLE (deliberate, extreme exaggeration)?",
+        options: [
+          { key: "A", text: "The ancient wooden floorboards creaked like dry autumn leaves." },
+          { key: "B", text: "I have told you a million times to organize your school locker before fifth period!" },
+          { key: "C", text: "The stormy ocean was an angry beast thrashing against the rocks." },
+          { key: "D", text: "The gentle morning breeze whispered through the tall pine trees." }
+        ],
+        correct: "B",
+        explanation: "Claiming someone was told 'a million times' is an obvious, intentional exaggeration used for comic or emotional emphasis (hyperbole).",
+        wrongExplanations: {
+          "A": "Comparing the floorboards to dry autumn leaves using the word 'like' is a simile.",
+          "C": "Comparing the stormy ocean directly to an 'angry beast' without using 'like' or 'as' is a metaphor.",
+          "D": "Saying the breeze 'whispered' gives a human action to the wind, which is personification."
+        }
+      }
+    ];
+
+    let currentQuestionIndex = 0;
+    let selectedOptionKey = null;
+    let userAnswers = []; // Records: { questionId, selected, isCorrect }
+    let score = 0;
+
+    // DOM Elements
+    const welcomeScreen = document.getElementById("welcome-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultsScreen = document.getElementById("results-screen");
+
+    const startBtn = document.getElementById("start-btn");
+    const currentCategoryEl = document.getElementById("current-category");
+    const qCounterEl = document.getElementById("q-counter");
+    const runningScoreEl = document.getElementById("running-score");
+    const answeredCountEl = document.getElementById("answered-count");
+    const progressBarFill = document.getElementById("progress-bar-fill");
+
+    const passageContainer = document.getElementById("passage-container");
+    const passageText = document.getElementById("passage-text");
+    const questionPrompt = document.getElementById("question-prompt");
+    const optionsContainer = document.getElementById("options-container");
+
+    const submitAnswerBtn = document.getElementById("submit-answer-btn");
+    const nextQuestionBtn = document.getElementById("next-question-btn");
+    const selectionWarning = document.getElementById("selection-warning");
+
+    const explanationBox = document.getElementById("explanation-box");
+    const feedbackIcon = document.getElementById("feedback-icon");
+    const feedbackTitle = document.getElementById("feedback-title");
+    const feedbackExplanation = document.getElementById("feedback-explanation");
+    const feedbackDetails = document.getElementById("feedback-details");
+
+    startBtn.addEventListener("click", () => {
+      welcomeScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      quizScreen.classList.add("flex");
+      loadQuestion(0);
+    });
+
+    submitAnswerBtn.addEventListener("click", checkCurrentAnswer);
+    nextQuestionBtn.addEventListener("click", goToNextQuestion);
+
+    document.getElementById("retake-test-btn").addEventListener("click", resetAssessment);
+    document.getElementById("print-results-btn").addEventListener("click", () => window.print());
+    document.getElementById("toggle-review-btn").addEventListener("click", toggleFullReview);
+
+    function loadQuestion(index) {
+      selectedOptionKey = null;
+      submitAnswerBtn.classList.remove("hidden");
+      submitAnswerBtn.disabled = false;
+      nextQuestionBtn.classList.add("hidden");
+      selectionWarning.classList.add("hidden");
+      explanationBox.classList.add("hidden");
+
+      const q = questionsData[index];
+
+      // Update counters & Header
+      qCounterEl.textContent = `Question ${index + 1} of ${questionsData.length}`;
+      currentCategoryEl.textContent = q.category;
+      runningScoreEl.textContent = score;
+      answeredCountEl.textContent = index;
+
+      const progressPercent = (index / questionsData.length) * 100;
+      progressBarFill.style.width = `${progressPercent}%`;
+
+      // Show passage if present
+      if (q.passage) {
+        passageText.textContent = q.passage;
+        passageContainer.classList.remove("hidden");
+      } else {
+        passageContainer.classList.add("hidden");
+      }
+
+      // Prompt
+      questionPrompt.textContent = q.prompt;
+
+      // Render Multiple Choice Options
+      optionsContainer.innerHTML = "";
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.dataset.key = opt.key;
+        btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50 transition-all flex items-start space-x-3.5 group cursor-pointer";
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-indigo-100 group-hover:text-indigo-700 flex items-center justify-center font-bold text-slate-700 flex-shrink-0 transition-colors">
+            ${opt.key}
+          </span>
+          <span class="text-sm sm:text-base font-medium text-slate-800 pt-1 leading-snug flex-1">
+            ${opt.text}
+          </span>
+        `;
+        btn.addEventListener("click", () => selectOption(opt.key, btn));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectOption(key, element) {
+      if (submitAnswerBtn.classList.contains("hidden")) {
+        // Already answered this question, selection locked
+        return;
+      }
+      selectedOptionKey = key;
+      selectionWarning.classList.add("hidden");
+
+      // Reset styles on all options
+      document.querySelectorAll(".option-btn").forEach(btn => {
+        btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-300 hover:bg-slate-50 transition-all flex items-start space-x-3.5 group cursor-pointer";
+        const badge = btn.querySelector("span:first-child");
+        badge.className = "w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-indigo-100 group-hover:text-indigo-700 flex items-center justify-center font-bold text-slate-700 flex-shrink-0 transition-colors";
+      });
+
+      // Highlight selected
+      element.className = "option-btn w-full text-left p-4 rounded-2xl border-2 border-indigo-600 bg-indigo-50/50 shadow-sm transition-all flex items-start space-x-3.5 group cursor-pointer";
+      const activeBadge = element.querySelector("span:first-child");
+      activeBadge.className = "w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold flex-shrink-0 shadow-sm";
+    }
+
+    function checkCurrentAnswer() {
+      if (!selectedOptionKey) {
+        selectionWarning.classList.remove("hidden");
+        return;
+      }
+
+      const q = questionsData[currentQuestionIndex];
+      const isCorrect = (selectedOptionKey === q.correct);
+
+      if (isCorrect) {
+        score++;
+      }
+
+      // Record answer
+      userAnswers.push({
+        questionId: q.id,
+        category: q.category,
+        prompt: q.prompt,
+        selected: selectedOptionKey,
+        correct: q.correct,
+        isCorrect: isCorrect,
+        explanation: q.explanation,
+        wrongWhy: !isCorrect ? q.wrongExplanations[selectedOptionKey] : null
+      });
+
+      // Update counters
+      runningScoreEl.textContent = score;
+      answeredCountEl.textContent = currentQuestionIndex + 1;
+
+      // Lock options & visually mark correct/wrong
+      const optionButtons = document.querySelectorAll(".option-btn");
+      optionButtons.forEach(btn => {
+        const key = btn.dataset.key;
+        btn.classList.remove("cursor-pointer", "hover:border-indigo-300", "hover:bg-slate-50");
+        btn.style.pointerEvents = "none";
+
+        if (key === q.correct) {
+          // Highlight correct answer in green
+          btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 transition-all flex items-start space-x-3.5";
+          const badge = btn.querySelector("span:first-child");
+          badge.className = "w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold flex-shrink-0";
+          badge.innerHTML = "✓";
+        } else if (key === selectedOptionKey && !isCorrect) {
+          // Highlight Ethan's wrong choice in red/rose
+          btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 border-rose-400 bg-rose-50 text-rose-950 transition-all flex items-start space-x-3.5";
+          const badge = btn.querySelector("span:first-child");
+          badge.className = "w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold flex-shrink-0";
+          badge.innerHTML = "✗";
+        } else {
+          btn.className = "option-btn w-full text-left p-4 rounded-2xl border border-slate-200 bg-white opacity-50 transition-all flex items-start space-x-3.5";
+        }
+      });
+
+      // Present the Explanation
+      explanationBox.classList.remove("hidden");
+      if (isCorrect) {
+        explanationBox.className = "rounded-2xl p-5 border border-emerald-300 bg-emerald-50/70 text-emerald-950 transition-all";
+        feedbackIcon.textContent = "🎉";
+        feedbackTitle.className = "text-base font-bold text-emerald-900 mb-1";
+        feedbackTitle.textContent = "Great job, Ethan! That's correct.";
+        feedbackExplanation.textContent = q.explanation;
+        feedbackDetails.innerHTML = `<strong>Rule / Takeaway:</strong> You accurately identified the correct 7th-grade standard convention for this question.`;
+      } else {
+        explanationBox.className = "rounded-2xl p-5 border border-rose-300 bg-rose-50/70 text-rose-950 transition-all";
+        feedbackIcon.textContent = "💡";
+        feedbackTitle.className = "text-base font-bold text-rose-900 mb-1";
+        feedbackTitle.textContent = `Good effort, Ethan! Let's examine why (${selectedOptionKey}) wasn't quite right:`;
+        
+        // Show why chosen option was wrong + why the correct one is right
+        const whyChosenWrong = q.wrongExplanations[selectedOptionKey] || "That choice does not fit the grammatical or context rules.";
+        feedbackExplanation.innerHTML = `<span class="font-semibold text-rose-800">Why ${selectedOptionKey} is incorrect:</span> ${whyChosenWrong}`;
+        
+        feedbackDetails.innerHTML = `
+          <div class="pt-1">
+            <span class="font-bold text-slate-800">The correct choice is (${q.correct}):</span>
+            <p class="mt-0.5 text-slate-700">${q.explanation}</p>
+          </div>
+        `;
+      }
+
+      // Switch buttons
+      submitAnswerBtn.classList.add("hidden");
+      nextQuestionBtn.classList.remove("hidden");
+    }
+
+    function goToNextQuestion() {
+      currentQuestionIndex++;
+      if (currentQuestionIndex < questionsData.length) {
+        loadQuestion(currentQuestionIndex);
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      quizScreen.classList.add("hidden");
+      resultsScreen.classList.remove("hidden");
+      resultsScreen.classList.add("flex");
+      progressBarFill.style.width = "100%";
+
+      const finalPercentage = Math.round((score / questionsData.length) * 100);
+      document.getElementById("final-score-raw").textContent = score;
+      document.getElementById("final-percentage").textContent = `${finalPercentage}%`;
+
+      // Determine Diagnostic Performance Level
+      const levelTextEl = document.getElementById("performance-level-text");
+      const subtextEl = document.getElementById("performance-subtext");
+      const passBadgeEl = document.getElementById("pass-fail-badge");
+
+      if (finalPercentage >= 85) {
+        levelTextEl.textContent = "Proficient / Advanced";
+        levelTextEl.className = "mt-2 text-xl font-bold text-emerald-700";
+        subtextEl.textContent = "Exceeding basic 7th grade benchmarks";
+        passBadgeEl.textContent = "Grade Level Mastery";
+        passBadgeEl.className = "mt-2 inline-flex px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800";
+      } else if (finalPercentage >= 70) {
+        levelTextEl.textContent = "On Grade Level";
+        levelTextEl.className = "mt-2 text-xl font-bold text-indigo-700";
+        subtextEl.textContent = "Meeting core LAUSD 7th grade expectations";
+        passBadgeEl.textContent = "Solid Foundation";
+        passBadgeEl.className = "mt-2 inline-flex px-3 py-1 rounded-full text-xs font-bold bg-indigo-100 text-indigo-800";
+      } else if (finalPercentage >= 50) {
+        levelTextEl.textContent = "Approaching Standards";
+        levelTextEl.className = "mt-2 text-xl font-bold text-amber-700";
+        subtextEl.textContent = "Developing skills; targeted practice needed";
+        passBadgeEl.textContent = "Target Practice Needed";
+        passBadgeEl.className = "mt-2 inline-flex px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800";
+      } else {
+        levelTextEl.textContent = "Foundational Support";
+        levelTextEl.className = "mt-2 text-xl font-bold text-rose-700";
+        subtextEl.textContent = "Requires focused review on sentence structure & reading basics";
+        passBadgeEl.textContent = "Needs Intervention";
+        passBadgeEl.className = "mt-2 inline-flex px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800";
+      }
+
+      // Calculate Category Breakdowns
+      const categories = {
+        "Reading Comprehension": { total: 0, correct: 0 },
+        "Grammar & Conventions": { total: 0, correct: 0 },
+        "Vocabulary & Context": { total: 0, correct: 0 },
+        "Figurative Language": { total: 0, correct: 0 },
+        "Writing Strategies": { total: 0, correct: 0 }
+      };
+
+      userAnswers.forEach(ans => {
+        if (!categories[ans.category]) {
+          categories[ans.category] = { total: 0, correct: 0 };
+        }
+        categories[ans.category].total++;
+        if (ans.isCorrect) categories[ans.category].correct++;
+      });
+
+      const catContainer = document.getElementById("category-breakdown");
+      catContainer.innerHTML = "";
+
+      const recommendations = [];
+
+      for (const [catName, stats] of Object.entries(categories)) {
+        if (stats.total === 0) continue;
+        const pct = Math.round((stats.correct / stats.total) * 100);
+        let barColor = "bg-emerald-500";
+        let statusBadge = `<span class="text-xs font-semibold text-emerald-700">Strong</span>`;
+        
+        if (pct < 60) {
+          barColor = "bg-rose-500";
+          statusBadge = `<span class="text-xs font-semibold text-rose-600">Needs Work</span>`;
+          if (catName.includes("Grammar")) {
+            recommendations.push("<strong>Subject-Verb & Pronouns:</strong> Ethan is still tripping on words in prepositional phrases (like 'bouquet of sunflowers'). Have Ethan physically cross out phrases starting with 'of', 'in', or 'with' with a pencil before picking the verb.");
+          } else if (catName.includes("Reading")) {
+            recommendations.push("<strong>Central Idea vs. Details:</strong> Practice writing 1-sentence summaries of news articles to ensure Ethan captures the big picture instead of just one interesting fact.");
+          } else if (catName.includes("Writing")) {
+            recommendations.push("<strong>Thesis & Transitions:</strong> Continue practicing the 3-part thesis formula: [Stance] + [Reason 1] + [Reason 2] + [Reason 3], and drill 'as a consequence' vs. 'on the other hand'.");
+          }
+        } else if (pct < 80) {
+          barColor = "bg-amber-500";
+          statusBadge = `<span class="text-xs font-semibold text-amber-700">Fair</span>`;
         }
 
-        // Logic to handle form submission, grading, and explanations
-        function handleFormSubmit(e, sectionId, sectionIndex) {
-            e.preventDefault();
-            
-            const form = document.getElementById(`form-${sectionId}`);
-            const formData = new FormData(form);
-            const sectionData = quizData[sectionIndex];
-            
-            let score = 0;
-            const totalQuestions = sectionData.questions.length;
+        const div = document.createElement("div");
+        div.className = "p-4 bg-slate-50 border border-slate-200 rounded-2xl flex flex-col justify-between";
+        div.innerHTML = `
+          <div class="flex items-center justify-between text-xs mb-2">
+            <span class="font-bold text-slate-800">${catName}</span>
+            <div class="flex items-center space-x-2">
+              <span class="font-bold text-slate-900">${stats.correct}/${stats.total} (${pct}%)</span>
+              ${statusBadge}
+            </div>
+          </div>
+          <div class="w-full bg-slate-200 h-2 rounded-full overflow-hidden">
+            <div class="${barColor} h-full rounded-full" style="width: ${pct}%"></div>
+          </div>
+        `;
+        catContainer.appendChild(div);
+      }
 
-            sectionData.questions.forEach(q => {
-                const selectedVal = parseInt(formData.get(q.id));
-                const correctVal = q.correctIndex;
-                
-                // Disable all labels for this question so they can't be changed after grading
-                const allLabels = document.querySelectorAll(`.option-label-${q.id}`);
-                allLabels.forEach(label => label.classList.add('disabled-label'));
+      // Populate Tutor Action Notes
+      const tutorNotesEl = document.getElementById("tutor-recommendations");
+      if (recommendations.length === 0) {
+        tutorNotesEl.innerHTML = `
+          <p class="font-semibold text-emerald-900">🎉 Tremendous growth, Ethan!</p>
+          <p>Ethan showed remarkable mastery across the grammar conventions and writing strategies that previously challenged him. He is now comfortably performing at or above the 7th-grade LAUSD benchmark.</p>
+          <p class="mt-1 text-slate-700"><strong>Next Step for Tutor:</strong> Begin introducing 8th-grade skills, such as analyzing active vs. passive voice and identifying logical fallacies in persuasive texts.</p>
+        `;
+      } else {
+        tutorNotesEl.innerHTML = `
+          <p class="font-medium">Targeted focus areas for Ethan's next session:</p>
+          <ul class="list-disc pl-5 space-y-1.5 mt-1 text-slate-800">
+            ${recommendations.map(r => `<li>${r}</li>`).join("")}
+          </ul>
+        `;
+      }
 
-                // Style the selected and correct answers
-                if (selectedVal === correctVal) {
-                    score++;
-                    document.getElementById(`label-${q.id}-${selectedVal}`).classList.add('correct-answer');
-                } else {
-                    document.getElementById(`label-${q.id}-${selectedVal}`).classList.add('wrong-answer');
-                    // Highlight the correct one so they know what it was
-                    document.getElementById(`label-${q.id}-${correctVal}`).classList.add('correct-answer');
-                }
+      // Build Review Elements
+      renderFullReview();
+    }
 
-                // Show Explanation
-                document.getElementById(`exp-${q.id}`).classList.add('show-explanation');
-            });
+    function renderFullReview() {
+      const reviewList = document.getElementById("review-list");
+      reviewList.innerHTML = "";
 
-            // Hide the submit button
-            document.getElementById(`btn-${sectionId}`).style.display = 'none';
+      userAnswers.forEach((ans, idx) => {
+        const card = document.createElement("div");
+        card.className = `p-5 rounded-2xl border ${ans.isCorrect ? 'border-emerald-200 bg-emerald-50/30' : 'border-rose-200 bg-rose-50/30'} flex flex-col gap-2`;
 
-            // Show results summary
-            const resultsDiv = document.getElementById(`results-${sectionId}`);
-            resultsDiv.classList.remove('hidden');
-            if (score === totalQuestions) {
-                resultsDiv.classList.add('bg-green-100', 'text-green-800', 'border', 'border-green-300');
-                resultsDiv.innerText = `Great job! You scored ${score} out of ${totalQuestions}! Read the explanations below.`;
-            } else if (score > 0) {
-                resultsDiv.classList.add('bg-yellow-100', 'text-yellow-800', 'border', 'border-yellow-300');
-                resultsDiv.innerText = `You scored ${score} out of ${totalQuestions}. Review the explanations below to see what you missed.`;
-            } else {
-                resultsDiv.classList.add('bg-red-100', 'text-red-800', 'border', 'border-red-300');
-                resultsDiv.innerText = `You scored ${score} out of ${totalQuestions}. Make sure to read the explanations carefully to learn the correct answers.`;
-            }
-        }
+        card.innerHTML = `
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold uppercase tracking-wider text-slate-500">Question ${idx + 1} • ${ans.category}</span>
+            <span class="px-2.5 py-0.5 rounded-full font-bold ${ans.isCorrect ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">
+              ${ans.isCorrect ? 'Correct ✓' : 'Incorrect ✗'}
+            </span>
+          </div>
+          <p class="font-bold text-slate-900 text-sm mt-1">${ans.prompt}</p>
+          <div class="text-xs text-slate-600 mt-1 flex flex-wrap gap-2">
+            <span>Ethan's Choice: <strong class="${ans.isCorrect ? 'text-emerald-700' : 'text-rose-700'}">(${ans.selected})</strong></span>
+            ${!ans.isCorrect ? `<span>• Correct Answer: <strong class="text-emerald-700">(${ans.correct})</strong></span>` : ''}
+          </div>
+          ${ans.wrongWhy ? `<p class="text-xs text-rose-800 bg-rose-100/50 p-2.5 rounded-xl mt-1"><strong>Why Ethan's answer was incorrect:</strong> ${ans.wrongWhy}</p>` : ''}
+          <p class="text-xs text-slate-700 mt-1 bg-white p-2.5 rounded-xl border border-slate-200/80">
+            <strong>Explanation:</strong> ${ans.explanation}
+          </p>
+        `;
 
-        // Initialize App
-        window.onload = renderApp;
-    </script>
+        reviewList.appendChild(card);
+      });
+    }
+
+    function toggleFullReview() {
+      const revContainer = document.getElementById("full-review-container");
+      const btn = document.getElementById("toggle-review-btn");
+      if (revContainer.classList.contains("hidden")) {
+        revContainer.classList.remove("hidden");
+        revContainer.classList.add("flex");
+        btn.innerHTML = "<span>🔼 Hide Detailed Review</span>";
+        revContainer.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        revContainer.classList.add("hidden");
+        revContainer.classList.remove("flex");
+        btn.innerHTML = "<span>📝 Review All 15 Answers</span>";
+      }
+    }
+
+    function resetAssessment() {
+      currentQuestionIndex = 0;
+      selectedOptionKey = null;
+      userAnswers = [];
+      score = 0;
+
+      resultsScreen.classList.add("hidden");
+      resultsScreen.classList.remove("flex");
+      document.getElementById("full-review-container").classList.add("hidden");
+
+      welcomeScreen.classList.remove("hidden");
+    }
+  </script>
 </body>
 </html>
